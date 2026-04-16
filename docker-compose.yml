@@ -1,0 +1,17 @@
+services:
+  weather-machine:
+    build: .
+    container_name: weather-machine
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - weather-data:/app/data
+    env_file:
+      - .env
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+
+volumes:
+  weather-data:

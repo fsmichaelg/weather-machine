@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Machine - Flughafen München</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Weather Machine</h1>
+    <p class="subtitle">Flughafen München (48.35°N, 11.78°E)</p>
+    <p class="last-updated">Letzte Aktualisierung: <span id="last-updated">--</span></p>
+  </header>
+
+  <main>
+    <section class="forecast-cards">
+      <div class="card" id="card-today">
+        <h2>Heute <span class="date" id="date-today"></span></h2>
+        <div class="temp-display">
+          <span class="temp-value" id="temp-today">--</span>
+          <span class="temp-unit">°C</span>
+        </div>
+        <div class="ci-bar-container">
+          <div class="ci-bar" id="ci-bar-today"></div>
+          <div class="ci-dots" id="ci-dots-today"></div>
+        </div>
+        <div class="ci-range" id="ci-range-today">--</div>
+        <div class="confidence-label" id="confidence-today">--</div>
+        <div class="confidence-statement" id="statement-today"></div>
+      </div>
+
+      <div class="card" id="card-tomorrow">
+        <h2>Morgen <span class="date" id="date-tomorrow"></span></h2>
+        <div class="temp-display">
+          <span class="temp-value" id="temp-tomorrow">--</span>
+          <span class="temp-unit">°C</span>
+        </div>
+        <div class="ci-bar-container">
+          <div class="ci-bar" id="ci-bar-tomorrow"></div>
+          <div class="ci-dots" id="ci-dots-tomorrow"></div>
+        </div>
+        <div class="ci-range" id="ci-range-tomorrow">--</div>
+        <div class="confidence-label" id="confidence-tomorrow">--</div>
+        <div class="confidence-statement" id="statement-tomorrow"></div>
+      </div>
+    </section>
+
+    <section class="sources-section">
+      <h2>Quellen</h2>
+      <table class="sources-table">
+        <thead>
+          <tr>
+            <th>Quelle</th>
+            <th>Heute Max</th>
+            <th>Morgen Max</th>
+            <th>Status</th>
+            <th>Letzter Fetch</th>
+            <th>Intervall (ms)</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="sources-body"></tbody>
+      </table>
+    </section>
+
+    <section class="chart-section" style="margin-top:1.5rem;">
+      <div class="chart-header">
+        <h2>Forecast-Verlauf (Max-Prognose über Zeit)</h2>
+        <div class="chart-toggle">
+          <button class="toggle-btn active" id="btn-log-today" onclick="switchLogDay('today')">Heute</button>
+          <button class="toggle-btn" id="btn-log-tomorrow" onclick="switchLogDay('tomorrow')">Morgen</button>
+        </div>
+      </div>
+      <div class="chart-card card">
+        <canvas id="logChart"></canvas>
+      </div>
+    </section>
+
+    <section class="polymarket-section">
+      <h2>Polymarket Quoten</h2>
+      <div class="polymarket-cards">
+        <div class="card polymarket-card">
+          <h3>Heute <span class="date" id="poly-date-today"></span></h3>
+          <div class="poly-volume" id="poly-volume-today"></div>
+          <table class="poly-table">
+            <thead>
+              <tr><th>Temperatur</th><th>Yes</th><th>No</th><th class="poly-bar-col"></th></tr>
+            </thead>
+            <tbody id="poly-body-today"></tbody>
+          </table>
+        </div>
+        <div class="card polymarket-card">
+          <h3>Morgen <span class="date" id="poly-date-tomorrow"></span></h3>
+          <div class="poly-volume" id="poly-volume-tomorrow"></div>
+          <table class="poly-table">
+            <thead>
+              <tr><th>Temperatur</th><th>Yes</th><th>No</th><th class="poly-bar-col"></th></tr>
+            </thead>
+            <tbody id="poly-body-tomorrow"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
